@@ -1,0 +1,98 @@
+/* Estilos Globales (Opcional, pero recomendado para resetear y centrar) */
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 20px;
+}
+
+main {
+    max-width: 600px;
+    margin: 0 auto;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* Estilos de la Lista de Tareas */
+#lista-tareas {
+    list-style-type: none; /* Elimina las viñetas por defecto */
+    padding: 0;
+}
+
+/* Estilo para cada Tarea (<li>) */
+.tarea {
+    position: relative; /* Clave para posicionar la 'X' dentro de ella */
+    padding: 12px 40px 12px 12px; /* Espacio extra a la derecha para la 'X' */
+    margin-bottom: 8px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-left: 5px solid #e813a5; /* Borde de color azul para destacar */
+    border-radius: 4px;
+    cursor: pointer; /* Indica que se puede hacer clic */
+    transition: all 0.3s ease;
+}
+
+/* Estilo para la Tarea Completada */
+.tarea.completada {
+    background-color: #e0f7fa; /* Un fondo más claro */
+    border-left-color: #4caf50; /* Borde verde para indicar completado */
+    text-decoration: line-through; /* Tacha el texto */
+    color: #888; /* Atenúa el color del texto */
+}
+
+/* Estilo para el Botón de Eliminar ('X') */
+.eliminar {
+    position: absolute;
+    right: 12px; /* Alineado a la derecha del <li> */
+    top: 50%;
+    transform: translateY(-50%); /* Centra verticalmente */
+    color: #e57373; /* Rojo claro */
+    font-weight: bold;
+    font-size: 18px;
+    cursor: pointer;
+    padding: 5px; /* Hace que el área de clic sea más grande */
+    transition: color 0.2s ease;
+    
+    /* Por defecto, la 'X' está oculta */
+    display: none; 
+}
+
+/* Mostrar la 'X' solo cuando la tarea tiene la clase 'completada' */
+.tarea.completada .eliminar {
+    display: block; /* Muestra la 'X' */
+}
+
+/* Efecto hover en la 'X' */
+.eliminar:hover {
+    color: #f44336; /* Rojo más fuerte al pasar el ratón */
+}
+
+/* Estilos para el Formulario (para un mejor aspecto) */
+#formulario-tarea {
+    display: flex;
+    margin-top: 20px;
+}
+
+#nueva-tarea {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px 0 0 4px;
+    font-size: 16px;
+}
+
+.agregar {
+    padding: 10px 15px;
+    background-color: #d509a2;
+    color: white;
+    border: none;
+    border-radius: 0 4px 4px 0;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.2s;
+}
+
+.agregar:hover {
+    background-color: #fa20ce;
+}

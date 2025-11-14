@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista de Tareas con Bootstrap</title>
+    
+    <!-- Enlace a Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" xintegrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <!-- Enlace a Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+        /* CSS para la funcionalidad de la profesora: la 'X' */
+        .completed {
+            text-decoration: line-through;
+            background-color: #d111eb !important; /* Un verde muy claro de Tailwind/Bootstrap */
+            color: #6b7280;
+            border-left: 5px solid #10b981; /* Borde verde */
+        }
+        
+        /* Estilo para el botón de la 'X' */
+        .delete-btn {
+            color: #dc3545; /* Rojo de Bootstrap */
+            font-weight: bold;
+            cursor: pointer;
+            padding: 0 5px;
+            font-size: 1.1em;
+            
+            /* LÍNEA CORREGIDA: Hacemos la 'X' visible por defecto */
+            /* display: none; */ 
+            display: inline; 
+        }
+
+        /* Si la tarea está completada, la 'X' ya es visible, pero podemos darle otro estilo si queremos */
+        .completed .delete-btn {
+            display: inline; /* Mantener la 'X' visible */
+        }
+
+        /* La tarea es clickeable para marcar/desmarcar */
+        .list-group-item {
+            cursor: pointer;
+            border-left: 5px solid #ae07c8; /* Borde azul */
+            transition: all 0.2s;
+        }
+
+        
+        .list-group-item .btn-danger {
+            display: none !important; 
+        }
+    </style>
+</head>
+<body>
+    
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-check2-square me-2"></i> ToDo App
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Inicio</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Tareas</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Agregar</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        <h1 class="mb-4">Gestor de Tareas</h1>
+        
+        <div class="card p-4 shadow-sm mb-5">
+            <h3>Añadir Nueva Tarea</h3>
+            
+            <form id="taskForm" class="row g-3">
+    
+                <div class="col-12">
+                    <label for="taskInput" class="form-label visually-hidden">Tarea</label>
+                    <input 
+                        type="text" 
+                        class="form-control" 
+                        id="taskInput" 
+                        placeholder="Escribe el nombre de tu tarea aquí..."
+                        required 
+                    >
+                    <div class="invalid-feedback">
+                        Por favor, escribe una tarea antes de agregarla.
+                    </div>
+                </div>
+
+                <div class="col-12">
+                    <button type="submit" class="btn btn-primary w-100">
+                        Agregar Tarea
+                    </button>
+                </div>
+            </form>
+            <div class="alert alert-success mt-3 d-none" role="alert" id="successAlert">
+                ¡Tarea agregada con éxito!
+            </div>
+        </div>
+        
+        <h2 class="mb-3">Tareas Pendientes</h2>
+        
+        <ul class="list-group" id="taskList">
+            
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Terminar el Laboratorio de Bootstrap
+                <span class="delete-btn">x</span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+                Revisar el Navbar responsivo
+                <span class="delete-btn">x</span>
+            </li>
+        </ul>
+
+    </div> 
+    
+    <footer class="bg-light text-center text-lg-start mt-auto">
+        <div class="container p-4">
+        </div>
+    </footer>
+    >
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" xintegrity="sha384-C6RzsynM9kWDrMNeT87bh95OGNyZPhcTNXj1NW7RuBCsyN/o0jlpcV8Qyq46cDfL" crossorigin="anonymous"></script>
+    
+    <script>
+        
+
+        const taskForm = document.getElementById('taskForm');
+        const taskInput = document.getElementById('taskInput');
+        const taskList = document.getElementById('taskList');
+
+        
+        taskForm.addEventListener('submit', function(e) {
+            e.preventDefault(); 
+            
+            const textoTarea = taskInput.value.trim();
+
+            if (textoTarea !== '') {
+                agregarTarea(textoTarea);
+                taskInput.value = '';
+            }
+        });
+
+        
+        function agregarTarea(texto) {
+            const nuevaTarea = document.createElement('li');
+            
+            nuevaTarea.classList.add('list-group-item', 'd-flex', 'justify-content-between', 'align-items-center'); 
+            
+    
+            nuevaTarea.innerHTML = `${texto} <span class="delete-btn">x</span>`;
+
+            taskList.appendChild(nuevaTarea);
+        }
+
+
+        taskList.addEventListener('click', function(e) {
+            const elementoClicado = e.target;
+
+
+            if (elementoClicado.classList.contains('delete-btn')) {
+              
+                elementoClicado.parentElement.remove();
+                return; 
+            }
+            
+           
+            if (elementoClicado.classList.contains('list-group-item')) {
+                
+                elementoClicado.classList.toggle('completed');
+            }
+        });
+    </script>
+</body>
+</html>
